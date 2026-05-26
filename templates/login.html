@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - LAN Share</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-header">
+            <h1>📡 LAN Share</h1>
+            <p>局域网文件共享平台</p>
+        </div>
+
+        <form method="POST" class="login-form">
+            {% if error %}
+            <div class="alert alert-error">{{ error }}</div>
+            {% endif %}
+
+            <div class="form-group">
+                <label>用户名</label>
+                <input type="text" name="username" value="admin" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label>密码</label>
+                <input type="password" name="password" value="share123" required>
+            </div>
+
+            <div class="form-group">
+                <label>显示名称（首次登录设置，之后自动识别）</label>
+                <input type="text" name="display_name"
+                       placeholder="例如: 张三、李四、会议室电脑..."
+                       required>
+                <small>系统会记住此设备，下次访问无需重新输入</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">登 录</button>
+        </form>
+
+        <div class="login-footer">
+            <p>首次登录需输入用户名密码和显示名称，之后系统通过设备自动识别身份</p>
+        </div>
+    </div>
+</body>
+</html>

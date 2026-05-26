@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAN Share - 局域网文件共享</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="/" class="nav-brand">📡 LAN Share</a>
+            <a href="/" class="nav-link active" data-tab="all">全部</a>
+            <a href="#" class="nav-link" data-tab="image">🖼️ 图片</a>
+            <a href="#" class="nav-link" data-tab="video">🎬 视频</a>
+            <a href="#" class="nav-link" data-tab="audio">🎵 音频</a>
+            <a href="#" class="nav-link" data-tab="document">📄 文档</a>
+            <a href="#" class="nav-link" data-tab="text">📝 文字</a>
+        </div>
+        <div class="nav-right">
+            <span class="identity-badge" id="identity-badge" title="点击切换身份">
+                👤 <span id="identity-name">{{ identity }}</span>
+            </span>
+            <a href="/logout" class="btn btn-sm btn-outline">退出</a>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <!-- Sidebar: upload area -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>📤 上传文件</h3>
+                <form id="upload-form" enctype="multipart/form-data">
+                    <div class="upload-zone" id="upload-zone">
+                        <div class="upload-zone-content">
+                            <span class="upload-icon">📁</span>
+                            <p>拖拽文件到此处或点击选择</p>
+                            <p class="upload-hint">支持图片、视频、音频、文档等</p>
+                            <p class="upload-hint">单文件最大 500MB</p>
+                        </div>
+                        <input type="file" name="files[]" id="file-input"
+                               multiple hidden accept="*/*">
+                    </div>
+                    <div id="file-list" class="file-preview-list"></div>
+                    <div class="form-group">
+                        <label>备注描述（可选）</label>
+                        <textarea name="description" rows="2"
+                                  placeholder="对这些文件的说明..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        ⬆️ 上传
+                    </button>
+                </form>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>📝 发布文字</h3>
+                <button class="btn btn-outline btn-block" id="btn-text-post">
+                    ✏️ 写点什么...
+                </button>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="form-group">
+                    <input type="text" id="search-input"
+                           placeholder="🔍 搜索文件或文字...">
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main content -->
+        <main class="content">
+            <div id="content-header">
+                <h2 id="content-title">📋 全部内容</h2>
+                <div id="pagination-top" class="pagination"></div>
+            </div>
+            <div id="items-grid" class="items-grid">
+                <div class="loading">加载中...</div>
+            </div>
+            <div id="pagination-bottom" class="pagination"></div>
+        </main>
+    </div>
+
+    <!-- Detail modal -->
+    <div class="modal-overlay" id="detail-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-title"></h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer" id="modal-footer"></div>
+        </div>
+    </div>
+
+    <!-- Text post modal -->
+    <div class="modal-overlay" id="text-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>📝 发布文字</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="text-form">
+                    <div class="form-group">
+                        <label>标题</label>
+                        <input type="text" name="title" required
+                               placeholder="给你的分享起个标题...">
+                    </div>
+                    <div class="form-group">
+                        <label>内容</label>
+                        <textarea name="content" rows="8" required
+                                  placeholder="支持纯文字，URL 会自动识别为链接..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>备注（可选）</label>
+                        <input type="text" name="description"
+                               placeholder="补充说明...">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        发布
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Identity modal -->
+    <div class="modal-overlay" id="identity-modal">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h3>切换身份</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="identity-form">
+                    <div class="form-group">
+                        <label>显示名称</label>
+                        <input type="text" name="name" id="identity-input"
+                               required placeholder="输入你的显示名称..." value="{{ identity }}">
+                        <small>此名称会显示在你上传的文件和评论中</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        确认
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
